@@ -1,0 +1,41 @@
+[package]
+name = "clai"
+version = "0.1.0"
+edition = "2021"
+description = "A colorful CLI for interacting with local LLMs via Ollama"
+authors = ["CLAI Team"]
+
+[dependencies]
+# TUI Framework
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Async Runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP Client for Ollama API
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error Handling
+anyhow = "1"
+thiserror = "2"
+
+# Async Streams
+futures = "0.3"
+
+# Directories (for config/data paths)
+dirs = "5"
+
+[[bin]]
+name = "clai"
+path = "src/main.rs"
